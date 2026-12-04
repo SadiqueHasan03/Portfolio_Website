@@ -14,6 +14,8 @@ export function trackEvent(event, details = {}) {
   const payload = {
     event,
     page: window.location.pathname,
+    source: new URLSearchParams(window.location.search).get('utm_source')
+      || (document.referrer ? new URL(document.referrer).hostname : 'direct'),
     details,
   }
 

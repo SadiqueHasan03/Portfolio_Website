@@ -4,9 +4,9 @@ This template provides a minimal setup to get React working in Vite with HMR and
 
 ## Google Sheets event tracking
 
-The app can send page views, project link clicks, resume downloads, and successful contact form submissions to a Google Sheet. Contact email addresses are sent only after the visitor checks the consent box and the message is successfully sent; other contact form fields are not included.
+The app can send page views, project link clicks, resume downloads, and successful contact form submissions to a Google Sheet. Contact email addresses are sent only after the visitor checks the consent box and the message is successfully sent; other contact form fields are not included. `Source` records the `utm_source` campaign value, referring hostname, or `direct`; it does not store the full referring URL.
 
-1. Create a Google Sheet with the headers `Timestamp`, `Event`, `Page`, `Details`, and `Email` in row 1.
+1. Create a Google Sheet with the headers `Timestamp`, `Event`, `Page`, `Source`, `Details`, and `Email` in row 1.
 2. In **Extensions > Apps Script**, use this handler:
 
    ```js
@@ -14,10 +14,11 @@ The app can send page views, project link clicks, resume downloads, and successf
 
    function setup() {
      var sheet = SpreadsheetApp.openById(SPREADSHEET_ID).getActiveSheet();
-     sheet.getRange(1, 1, 1, 5).setValues([[
+     sheet.getRange(1, 1, 1, 6).setValues([[
        "Timestamp",
        "Event",
        "Page",
+       "Source",
        "Details",
        "Email",
      ]]);
@@ -28,11 +29,13 @@ The app can send page views, project link clicks, resume downloads, and successf
      var data = JSON.parse(e.postData.contents);
      var details = data.details || {};
      var email = details.email || "";
+     var source = data.source || "direct";
      delete details.email;
      sheet.appendRow([
        new Date(),
        data.event,
        data.page,
+       source,
        JSON.stringify(details),
        email,
      ]);
