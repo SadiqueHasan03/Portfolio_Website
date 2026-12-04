@@ -1,6 +1,7 @@
-import { lazy, Suspense } from 'react'
-import { Routes, Route } from 'react-router-dom'
+import { lazy, Suspense, useEffect, useRef } from 'react'
+import { Routes, Route, useLocation } from 'react-router-dom'
 import LoadingSpinner from '../ui/LoadingSpinner'
+import { trackEvent } from '../../utils/tracker'
 
 // Lazy load pages for code splitting
 const Home = lazy(() => import('../../pages/Home'))
@@ -9,6 +10,16 @@ const Contact = lazy(() => import('../../pages/Contact'))
 const Resume = lazy(() => import('../../pages/Resume'))
 
 function AppRoutes() {
+  const location = useLocation()
+  const lastTrackedPath = useRef(null)
+
+  useEffect(() => {
+    if (lastTrackedPath.current === location.pathname) return
+
+    lastTrackedPath.current = location.pathname
+    trackEvent('page_view')
+  }, [location.pathname])
+
   return (
     <Suspense fallback={<LoadingSpinner />}>
       <Routes>

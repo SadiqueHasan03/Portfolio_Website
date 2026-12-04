@@ -1,7 +1,9 @@
+import { useEffect, useRef } from 'react'
 import { useForm, ValidationError } from '@formspree/react'
 import { personalInfo } from '../../data/portfolioData'
 import Button from '../ui/Button'
 import AnimatedSection from '../ui/AnimatedSection'
+import { trackEvent } from '../../utils/tracker'
 
 const socialPlatforms = [
   { id: 'linkedin', label: 'LinkedIn', icon: 'uil-linkedin-alt' },
@@ -11,6 +13,21 @@ const socialPlatforms = [
 
 function ContactSection() {
   const [state, handleSubmit] = useForm('mdkpoqpw')
+  const submittedEmail = useRef('')
+
+  const handleContactSubmit = (event) => {
+    const formData = new FormData(event.currentTarget)
+    const email = formData.get('email')
+    submittedEmail.current = typeof email === 'string' ? email.trim() : ''
+    handleSubmit(event)
+  }
+
+  useEffect(() => {
+    if (!state.succeeded || !submittedEmail.current) return
+
+    trackEvent('contact_form_submit', { email: submittedEmail.current })
+    submittedEmail.current = ''
+  }, [state.succeeded])
 
   if (state.succeeded) {
     return (
@@ -109,7 +126,7 @@ function ContactSection() {
                 <p>Share a few details and I&apos;ll get back to you.</p>
               </div>
 
-              <form onSubmit={handleSubmit} className="contact-form">
+              <form onSubmit={handleContactSubmit} className="contact-form">
                 <div className="contact-form-row">
                   <div className="contact-field">
                     <label htmlFor="name">Name</label>
@@ -182,6 +199,18 @@ function ContactSection() {
                   />
                 </div>
 
+                <div className="contact-form-consent">
+                  <input
+                    id="email-sheet-consent"
+                    type="checkbox"
+                    name="email-sheet-consent"
+                    required
+                  />
+                  <label htmlFor="email-sheet-consent">
+                    I agree that my email will also be stored in a private Google Sheet for contact follow-up and learning purposes.
+                  </label>
+                </div>
+
                 <Button
                   type="submit"
                   disabled={state.submitting}
@@ -202,7 +231,7 @@ function ContactSection() {
 
                 <p className="contact-form-privacy">
                   <i className="uil uil-reply" aria-hidden="true"></i>
-                  I&apos;ll follow up at the email address you provide.
+                  I&apos;ll follow up at the email address you provide. It will only be recorded after your message is successfully sent.
                 </p>
               </form>
             </div>

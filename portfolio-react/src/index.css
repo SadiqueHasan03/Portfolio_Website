@@ -929,6 +929,18 @@
     @apply flex items-center justify-center gap-2 text-center text-xs text-gray-500 dark:text-gray-400;
   }
 
+  .contact-form-consent {
+    @apply flex items-start gap-3 text-xs leading-5 text-gray-600 dark:text-gray-400;
+  }
+
+  .contact-form-consent input {
+    @apply mt-1 h-4 w-4 shrink-0 rounded border-gray-300 text-primary-600 focus:ring-primary-500 dark:border-gray-600 dark:bg-gray-800;
+  }
+
+  .contact-form-consent label {
+    @apply cursor-pointer;
+  }
+
   .contact-success-card {
     @apply mx-auto flex max-w-2xl flex-col items-center rounded-3xl border border-gray-200/80 bg-white/90 px-6 py-14 text-center shadow-xl shadow-gray-900/5 dark:border-gray-700/80 dark:bg-gray-800/85 dark:shadow-black/10 sm:px-12;
   }

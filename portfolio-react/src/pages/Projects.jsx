@@ -3,6 +3,7 @@ import { projectsData } from '../data/portfolioData'
 import ProjectCard from '../components/ui/ProjectCard'
 import AnimatedSection from '../components/ui/AnimatedSection'
 import Button from '../components/ui/Button'
+import { trackEvent } from '../utils/tracker'
 
 function Projects() {
   const [filter, setFilter] = useState('all')
@@ -32,11 +33,11 @@ function Projects() {
   }
 
   const handleProjectView = (project) => {
-    console.log('Viewing project:', project.title)
+    trackEvent('project_view', { project: project.title })
   }
 
   const handleCodeView = (project) => {
-    console.log('Viewing code for:', project.title)
+    trackEvent('project_code_view', { project: project.title })
   }
 
   return (

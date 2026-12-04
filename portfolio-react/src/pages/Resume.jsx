@@ -1,6 +1,7 @@
 import { personalInfo, qualificationData, skillsData } from '../data/portfolioData'
 import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
+import { trackEvent } from '../utils/tracker'
 
 const CV_PATH = '/assets/documents/Sadique_Hasan_CV.pdf'
 const resumeHighlights = [
@@ -12,6 +13,7 @@ const resumeHighlights = [
 
 function Resume() {
   const handleDownloadCV = () => {
+    trackEvent('resume_download')
     window.open(CV_PATH, '_blank', 'noopener,noreferrer')
   }
 
