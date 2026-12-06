@@ -4,7 +4,7 @@ import Button from '../ui/Button'
 import ImageWithFallback from '../ui/ImageWithFallback'
 import AnimatedSection from '../ui/AnimatedSection'
 
-const CV_PATH = '/assets/documents/Sadique_Hasan_CV.pdf'
+const CV_PATH = '/assets/documents/Sadique_Hasan_Resume_Dec_2026.pdf'
 
 const highlights = [
   { value: '200+', label: 'DSA problems', icon: 'uil-brackets-curly' },
@@ -28,7 +28,7 @@ function AboutSection() {
 
       const link = document.createElement('a')
       link.href = CV_PATH
-      link.download = 'Sadique_Hasan_CV.pdf'
+      link.download = 'Sadique_Hasan_Resume_Dec_2026.pdf'
       link.setAttribute('target', '_blank')
       link.setAttribute('rel', 'noopener noreferrer')
 

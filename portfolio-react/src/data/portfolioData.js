@@ -2,11 +2,11 @@
 export const personalInfo = {
   name: 'Sadique Hasan',
   title: 'Software Engineer',
-  summary: 'Open to Software Engineer roles in Java backend, Spring Boot, and full-stack product development.',
+  summary: 'Graduate Engineer Trainee at Wipro and backend-focused Software Engineer.',
   description:
-    'I build scalable backend systems, clean REST APIs, and responsive web products that combine strong engineering discipline with business-focused problem solving. My work is centered around Java, Spring Boot, SQL, React, and practical product thinking.',
+    'I build reliable backend systems and REST APIs using Java, Spring Boot, SQL, Kafka, Redis, Docker, and Kubernetes. I also bring Agile testing experience, a strong problem-solving foundation, and practical experience validating distributed services under real workloads.',
   email: 'sadiquehasan03@gmail.com',
-  location: 'New Delhi, India',
+  location: 'Noida, Uttar Pradesh, India',
   images: {
     profile: {
       src: '/images/profile/perfil.png',
@@ -136,24 +136,10 @@ export const qualificationData = {
   education: [
     {
       title: 'B.Tech in Computer Science & Engineering',
-      subtitle: 'Dr. A.P.J. Abdul Kalam Technical University, Lucknow',
+      subtitle: 'United College of Engineering and Research',
       period: '2021 - 2025',
       type: 'Degree',
       icon: 'uil-graduation-cap'
-    },
-    {
-      title: 'Class XII (CBSE)',
-      subtitle: "St. Jude's Vidyalaya, Barauni",
-      period: '2020 - 2021',
-      type: 'Higher Secondary',
-      icon: 'uil-book-open'
-    },
-    {
-      title: 'Class X (CBSE)',
-      subtitle: "St. Jude's Vidyalaya, Barauni",
-      period: '2018 - 2019',
-      type: 'Secondary',
-      icon: 'uil-book'
     }
   ],
   experience: [
@@ -165,11 +151,12 @@ export const qualificationData = {
       type: 'Work experience',
       icon: 'uil-briefcase-alt',
       highlights: [
-        'Executed 500+ manual test cases across integration testing cycles to verify end-to-end functionality and identify defects before release.',
-        'Wrote SQL queries to validate backend database records during testing.',
-        'Logged defects with clear reproduction steps and collaborated with development teams on resolution.'
+        'Work in an Agile Scrum environment, testing sprint features and delivering feedback on builds according to sprint timelines.',
+        'Collaborate with a cross-functional team of developers and testers to support delivery and timely defect resolution.',
+        'Discuss requirements and defects with development and testing teams, verify fixes, and re-test resolved issues.',
+        'Implement integration, regression, and sanity testing after builds and patches to keep application workflows stable.'
       ],
-      technologies: ['Integration Testing', 'SQL', 'Defect Tracking']
+      technologies: ['Agile / Scrum', 'Integration Testing', 'Regression Testing', 'Sanity Testing']
     },
     {
       title: 'Razorpay Clone',
@@ -178,9 +165,10 @@ export const qualificationData = {
       type: 'Featured project',
       icon: 'uil-credit-card',
       highlights: [
-        'Built a distributed payment platform using seven microservices and Kubernetes.',
-        'Used event-driven workflows, the transactional outbox pattern, and distributed locking to support reliable payment processing under concurrency.',
-        'Designed the system for a target throughput of 10,000 transactions per second.'
+        'Built a distributed payment processing system with seven Kubernetes-native microservices.',
+        'Implemented idempotency, the transactional outbox pattern, and distributed locking for exactly-once processing under concurrent load.',
+        'Designed and validated a capacity plan for 10,000 TPS sustained throughput with database sharding, connection pooling, and multi-broker Kafka sizing.',
+        'Used Prometheus and Grafana to investigate production-style performance issues across five services, databases, Redis, and Kafka.'
       ],
       technologies: ['Java', 'Spring Boot', 'Apache Kafka', 'Redis', 'PostgreSQL', 'Kubernetes']
     },
@@ -191,9 +179,10 @@ export const qualificationData = {
       type: 'Backend project',
       icon: 'uil-heartbeat',
       highlights: [
-        'Built a REST backend for tracking fitness activities and personal goals.',
+        'Built a RESTful Spring Boot service for logging and querying workouts and fitness activities.',
         'Implemented stateless authentication and role-based route protection with Spring Security and JWT.',
-        'Structured API payloads with DTOs and mapped relational data with Spring Data JPA.'
+        'Used DTOs and Spring Data JPA to structure payloads and map PostgreSQL schemas.',
+        'Containerized the service with Docker and deployed it on Render with a Neon PostgreSQL database.'
       ],
       technologies: ['Java', 'Spring Boot', 'Spring Security', 'JWT', 'PostgreSQL', 'Docker']
     }
@@ -205,7 +194,7 @@ export const projectsData = [
   {
     id: 'distributed-razorpay-project',
     title: 'Razorpay Clone',
-    description: 'A distributed payment system built with seven microservices. It uses idempotency, transactional outbox, and distributed locking, with capacity planning for 10,000 TPS and Prometheus/Grafana observability.',
+    description: 'A Kubernetes-native distributed payment system with seven microservices, idempotency, transactional outbox, distributed locking, 10,000 TPS capacity planning, and Prometheus/Grafana observability.',
     technologies: ['Java', 'Spring Boot', 'Apache Kafka', 'Redis', 'PostgreSQL', 'Kubernetes'],
     image: '/images/projects/razorpay-clone.svg',
     imageConfig: {

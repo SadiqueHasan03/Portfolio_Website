@@ -3,12 +3,18 @@ import Button from '../components/ui/Button'
 import Card from '../components/ui/Card'
 import { trackEvent } from '../utils/tracker'
 
-const CV_PATH = '/assets/documents/Sadique_Hasan_CV.pdf'
+const CV_PATH = '/assets/documents/Sadique_Hasan_Resume_Dec_2026.pdf'
 const resumeHighlights = [
   'Java and Spring Boot backend development',
-  'Responsive web apps with React and modern UI practices',
-  'Strong problem-solving foundation with 70+ DSA solutions',
-  'Building products with practical business-minded thinking'
+  'Distributed systems with Kafka, Redis, Kubernetes, and PostgreSQL',
+  'Agile integration, regression, and sanity testing experience',
+  'Strong problem-solving foundation with 200+ DSA solutions'
+]
+
+const certifications = [
+  'LeetCode: Solved 200+ data structures and algorithms problems',
+  'AlgoPrep: Completed Data Structures and Algorithms coursework',
+  'CodingShuttle: Certified in Spring Boot through the Spring Boot 0 to 100 course'
 ]
 
 function Resume() {
@@ -97,6 +103,20 @@ function Resume() {
               </Card>
             ))}
           </div>
+        </div>
+
+        <div className="mb-12">
+          <h2 className="text-3xl font-bold mb-6 text-center">Certifications &amp; Achievements</h2>
+          <Card>
+            <ul className="space-y-3 text-sm text-gray-600 dark:text-gray-400">
+              {certifications.map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <span className="mt-1 text-primary-500">✓</span>
+                  <span>{item}</span>
+                </li>
+              ))}
+            </ul>
+          </Card>
         </div>
 
         <div className="text-center">

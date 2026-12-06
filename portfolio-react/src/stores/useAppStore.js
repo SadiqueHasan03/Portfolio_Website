@@ -5,7 +5,7 @@ const useAppStore = create(
   persist(
     (set, get) => ({
       // Theme state with system detection
-      theme: 'system', // 'light' | 'dark' | 'system'
+      theme: 'light', // 'light' | 'dark' | 'system'
       resolvedTheme: 'light', // actual computed theme
       
       // Initialize theme from system preference

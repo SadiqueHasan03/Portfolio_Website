@@ -49,7 +49,7 @@ function Projects() {
             Projects Showcase
           </h1>
           <p className="mx-auto mb-6 max-w-2xl text-sm leading-6 text-gray-600 dark:text-gray-400 sm:mb-8 sm:text-base sm:leading-normal">
-            Explore my portfolio of web applications, games, and tools. Each project demonstrates different technologies and problem-solving approaches.
+            Explore backend systems and web applications built with Java, Spring Boot, distributed systems, databases, and modern frontend technologies.
           </p>
         </AnimatedSection>
 
